@@ -405,7 +405,7 @@ void setup_stdout(FileVersionInfo^ version_info) {
         } else {
             // Attempt to delete log files older than the configured time
             TimeSpan maxAge = TimeSpan::FromDays(MAX_LOG_FILE_AGE_DAYS);
-            array<String^>^ logFiles = Directory::GetFiles(log_folder, version_info->InternalName + "_*.log");
+            array<String^>^ logFiles = Directory::GetFiles(log_folder, version_info->InternalName + ".*.log");
             DateTime now = DateTime::Now;
             for each (String^ file in logFiles) {
                 try {
